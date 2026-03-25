@@ -25,6 +25,10 @@
           <div class="stat-label">{{ t('status.backordered') }}</div>
           <div class="stat-value">{{ getOrdersByStatus('Backordered').length }}</div>
         </div>
+        <div v-if="getOrdersByStatus('Pending').length > 0" class="stat-card pending">
+          <div class="stat-label">Pending Restocking</div>
+          <div class="stat-value">{{ getOrdersByStatus('Pending').length }}</div>
+        </div>
       </div>
 
       <div class="card">
@@ -138,7 +142,8 @@ export default {
         'Delivered': 'success',
         'Shipped': 'info',
         'Processing': 'warning',
-        'Backordered': 'danger'
+        'Backordered': 'danger',
+        'Pending': 'pending'
       }
       return statusMap[status] || 'info'
     }
@@ -172,6 +177,11 @@ export default {
 </script>
 
 <style scoped>
+/* Pending restocking stat card */
+:deep(.stat-card.pending .stat-value) {
+  color: #5b21b6;
+}
+
 /* Fixed table layout to prevent column shifting */
 .orders-table {
   table-layout: fixed;
